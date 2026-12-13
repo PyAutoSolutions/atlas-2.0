@@ -41,8 +41,12 @@ starts an ephemeral local server which generates a one-time admin API
 key in memory and prints it once to stdout. That key belongs to a
 throwaway test instance and dies with the process, but you should still
 never paste test output containing it anywhere. Setting
-`ATLAS_API_KEYS` to disposable test values as above prevents the
-generation and printing entirely. The stored record
+`ATLAS_API_KEYS` to disposable test values as above prevents generation
+in the main test process, but **not** in every subprocess the suite
+spawns: an independent verification run on 2026-12-13 (see
+`results/INDEPENDENT_VERIFICATION.md`) still printed one ephemeral key
+from a subprocess server started without that environment. Always
+inspect and redact test output before sharing it. The stored record
 `results/tests-67.txt` has that line redacted for exactly this reason.
 
 Suite composition: 33 original ATLAS 1.0 tests + 27 ATLAS 2.0 regression

@@ -80,6 +80,87 @@ exactly the three fixture hits.
 
 ## Result
 
-**Zero real secrets.** The only matches are the justified fixture
-items above. This scan was re-run on the final tree after all
+The only matches are the justified fixture items above; see
+"Coverage and limitations" below for exactly how strong this
+statement is and is not. This scan was re-run on the final tree after all
 12 Dec 2026 evidence documents were added, with the same result.
+
+## Coverage and limitations — read before citing this scan
+
+ripgrep's defaults do **not** examine everything, and this report does
+not claim otherwise:
+
+- **Binary files:** by default ripgrep detects binary content and may
+  skip it or report only that a match exists, without showing lines.
+  Binary content is therefore not covered by a default run.
+- **Ignored files:** by default ripgrep respects `.gitignore`,
+  `.ignore` and global ignore rules; ignored files are not examined.
+- **Hidden files:** by default dotfiles and dot-directories are
+  skipped unless `--hidden` is given.
+- **Pattern limits:** the patterns below only detect *known formats*
+  (listed providers, PEM headers, credentials in URLs, long values
+  assigned to credential-named variables, JWT-shaped strings, and the
+  printed ATLAS ephemeral key). They cannot detect arbitrary secrets:
+  passwords or keys in unlisted formats, encoded (base64/hex/reversed)
+  or split/obfuscated secrets, secrets in images or other binary
+  encodings, or high-entropy strings with no recognisable shape.
+  Absence of matches is not proof that no secret of any kind exists.
+
+To close the file-coverage gaps for this tree, the expanded procedure
+below was executed: full inventory first, then a scan with
+`--no-ignore --hidden --text` so ignored, hidden and binary files are
+examined as text rather than skipped.
+
+### Inventory of the published tree (executed)
+
+```
+total files: 78 at first expanded scan; 79 after
+results/INDEPENDENT_VERIFICATION.md was added, and the expanded
+scan was re-run on all 79 with the same three fixture hits
+by extension: 36 py, 20 md, 12 txt, 7 json, 1 js, 1 html, 1 css
+hidden files: 0
+binary files (grep -IL): none — every file is text
+rg --files: 78; rg --files --no-ignore --hidden: 78 (identical)
+```
+
+So in this specific tree there are no binary, hidden or ignored files
+to miss, and the expanded scan examines every published file. That is
+a property of this tree verified by the inventory, not a general
+property of ripgrep.
+
+### Expanded command (executed, copy-paste reproducible)
+
+```bash
+rg -n --no-ignore --hidden --text --max-columns 160 --max-columns-preview \
+  -e 'ghp_[A-Za-z0-9]{20,}' \
+  -e 'github_pat_[A-Za-z0-9_]{20,}' \
+  -e 'sk-[A-Za-z0-9]{20,}' \
+  -e 'AKIA[0-9A-Z]{16}' \
+  -e 'xox[baprs]-[A-Za-z0-9-]{10,}' \
+  -e 'BEGIN [A-Z ]*PRIVATE KEY' \
+  -e '://[^/@[:space:]]+:[^/@[:space:]]+@' \
+  -e 'Generated one-time admin API key \(shown once[^)]*\): [A-Za-z0-9_-]{20,}' \
+  -e 'AIza[0-9A-Za-z_-]{35}' \
+  -e 'eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}' \
+  -e '(?i)(password|passwd|secret|api[_-]?key|access[_-]?token|auth[_-]?token)\s*[:=]\s*["'"'"'][^"'"'"']{16,}["'"'"']' \
+  .
+```
+
+Added patterns versus the original scan: Google API keys (`AIza…`),
+JWT-shaped tokens, and long literal values assigned to
+credential-named variables.
+
+### Expanded scan output (executed on the final tree)
+
+Exactly the same three justified fixture hits as the original scan
+(see Exceptions), and no others. The credential-assignment pattern
+matches only the fake fixture key lines already listed.
+
+### Precise result statement
+
+**No matches for the listed patterns in any of the files examined,
+other than the three justified fixture hits.** Every published file
+was examined (inventory above: all text, none hidden/ignored/binary).
+This does not prove the absence of secrets in formats the patterns do
+not cover, as stated in the limitations above; no stronger claim is
+made.
