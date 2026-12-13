@@ -1,6 +1,6 @@
 # Secret scan report — ATLAS 2.0 public tree
 
-Date: 12 Dec 2026. This report lives in `audit/` because it is audit
+Date: 12 Dec 2026; inventory and expanded scan updated 13 Dec 2026 after adding `audit/DISTRIBUTION_EVIDENCE.md` (tree: 79 → 80 files). This report lives in `audit/` because it is audit
 evidence about the published tree, not product documentation.
 
 ## Tool
@@ -22,7 +22,7 @@ File count at scan time:
 
 ```bash
 rg --files | wc -l
-# 79
+# 80
 ```
 
 ## Command (copy-paste reproducible)
@@ -114,11 +114,11 @@ examined as text rather than skipped.
 ### Inventory of the published tree (executed)
 
 ```
-total files: 79
-by extension: 36 py, 21 md, 12 txt, 7 json, 1 js, 1 html, 1 css
+total files: 80
+by extension: 36 py, 22 md, 12 txt, 7 json, 1 js, 1 html, 1 css
 hidden files: 0
 binary files (grep -IL): none — every file is text
-rg --files: 79; rg --files --no-ignore --hidden: 79 (identical)
+rg --files: 80; rg --files --no-ignore --hidden: 80 (identical)
 ```
 
 So in this specific tree there are no binary, hidden or ignored files
