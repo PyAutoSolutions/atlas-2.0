@@ -514,18 +514,24 @@ def make_handler(atlas: Atlas):
     return Handler
 
 
-def serve(atlas: Atlas) -> ThreadingHTTPServer:
+def serve(atlas: Atlas, announce_generated_key: bool = True) -> ThreadingHTTPServer:
     """Start the HTTP server.
 
     A5: there is no default API key. If ATLAS_API_KEYS is unset, a random
-    admin key is generated and printed exactly once to stderr; it is never
-    persisted or returned by the API.
+    admin key is generated; it is never persisted or returned by the API.
+    It is printed exactly once to stderr only when
+    ``announce_generated_key`` is true (the CLI default, so an operator
+    starting the server interactively can store it). Programmatic callers
+    such as tests pass ``announce_generated_key=False`` so no credential
+    ever reaches test output or logs; the key remains available in memory
+    via ``atlas.config.generated_admin_key``.
     """
     if not atlas.config.keys_configured:
         atlas.config.generated_admin_key = secrets.token_urlsafe(32)
-        print("ATLAS: ATLAS_API_KEYS not set. Generated one-time admin API key "
-              f"(shown once, store it now): {atlas.config.generated_admin_key}",
-              file=sys.stderr)
+        if announce_generated_key:
+            print("ATLAS: ATLAS_API_KEYS not set. Generated one-time admin "
+                  "API key (shown once, store it now): "
+                  f"{atlas.config.generated_admin_key}", file=sys.stderr)
     server = ThreadingHTTPServer((atlas.config.host, atlas.config.port),
                                  make_handler(atlas))
     server.daemon_threads = True

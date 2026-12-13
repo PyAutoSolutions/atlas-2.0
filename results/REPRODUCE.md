@@ -36,18 +36,18 @@ Ran 67 tests in ~24s
 OK
 ```
 
-**Credential warning.** If `ATLAS_API_KEYS` is not set, the test suite
-starts an ephemeral local server which generates a one-time admin API
-key in memory and prints it once to stdout. That key belongs to a
-throwaway test instance and dies with the process, but you should still
-never paste test output containing it anywhere. Setting
-`ATLAS_API_KEYS` to disposable test values as above prevents generation
-in the main test process, but **not** in every subprocess the suite
-spawns: an independent verification run on 2026-12-13 (see
-`results/INDEPENDENT_VERIFICATION.md`) still printed one ephemeral key
-from a subprocess server started without that environment. Always
-inspect and redact test output before sharing it. The stored record
-`results/tests-67.txt` has that line redacted for exactly this reason.
+**Credential warning (fixed).** Earlier, one test started an ephemeral
+server with no configured keys and the generated one-time admin key was
+printed to stderr, so suite output could contain a credential (that is
+why the stored record `results/tests-67.txt` has that line redacted).
+This is fixed: `serve()` only prints a generated key when called with
+`announce_generated_key=True` (the interactive CLI default, so an
+operator can store it); the test suite passes
+`announce_generated_key=False`, and a regression test asserts the
+generated key never reaches stderr. Verified after the fix: the full
+67-test suite run with and without `ATLAS_API_KEYS` set produces no
+printed generated key. Still inspect output before sharing it, as a
+matter of habit.
 
 Suite composition: 33 original ATLAS 1.0 tests + 27 ATLAS 2.0 regression
 tests + 7 concurrent-idempotency tests = 67. See

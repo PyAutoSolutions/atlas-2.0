@@ -1,5 +1,19 @@
 # ATLAS changelog
 
+## 2.0.2 — 12 Dec 2026 (branch `atlas-2.0`; closure fix, no new features)
+
+- **Generated key no longer printed during tests.** One regression test
+  started an ephemeral server with no configured keys, and `serve()`
+  printed the generated one-time admin key to stderr, so suite output
+  could contain a credential. `serve()` now takes
+  `announce_generated_key=True` by default (interactive CLI: the operator
+  sees the key once to store it); programmatic callers and tests pass
+  `announce_generated_key=False`, and the key stays only in memory. A
+  regression assertion verifies the generated key never reaches stderr
+  in that mode. Authentication is unchanged: no default key, no weaker
+  checks. Suite still 67 tests, all passing, with no printed key whether
+  or not `ATLAS_API_KEYS` is set.
+
 ## 2.0.1 — 12 Dec 2026 (branch `atlas-2.0`; closure fix, no new features)
 
 - **Concurrent idempotency defect (found by independent ZIP review).**

@@ -3,6 +3,8 @@
 Each test reproduces the original defect scenario and demonstrates the fix.
 Run: python3 -m unittest discover -s tests -v
 """
+import contextlib
+import io
 import json
 import os
 import sys
@@ -235,10 +237,17 @@ class TestA5ExposureSecurity(Atlas2TestCase):
     def test_generated_key_authenticates_dev_key_does_not(self):
         atlas = Atlas(Config(root=ROOT, db_path=self.tmp / "gen.db",
                              workspace=self.tmp / "ws2", port=0))
-        server = serve(atlas)
+        # Regression: with announce_generated_key=False (the mode tests and
+        # other programmatic callers use) no credential may reach stderr,
+        # so suite output/logs never contain a generated key.
+        captured = io.StringIO()
+        with contextlib.redirect_stderr(captured):
+            server = serve(atlas, announce_generated_key=False)
         try:
             generated = atlas.config.generated_admin_key
             self.assertTrue(generated)
+            self.assertNotIn(generated, captured.getvalue())
+            self.assertNotIn("Generated one-time", captured.getvalue())
             self.assertNotEqual(generated, "atlas-dev-admin")
             self.assertEqual(authenticate(atlas.config.api_keys, generated),
                              "admin")

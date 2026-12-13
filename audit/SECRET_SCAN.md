@@ -22,7 +22,7 @@ File count at scan time:
 
 ```bash
 rg --files | wc -l
-# 78
+# 79
 ```
 
 ## Command (copy-paste reproducible)
@@ -114,13 +114,11 @@ examined as text rather than skipped.
 ### Inventory of the published tree (executed)
 
 ```
-total files: 78 at first expanded scan; 79 after
-results/INDEPENDENT_VERIFICATION.md was added, and the expanded
-scan was re-run on all 79 with the same three fixture hits
-by extension: 36 py, 20 md, 12 txt, 7 json, 1 js, 1 html, 1 css
+total files: 79
+by extension: 36 py, 21 md, 12 txt, 7 json, 1 js, 1 html, 1 css
 hidden files: 0
 binary files (grep -IL): none — every file is text
-rg --files: 78; rg --files --no-ignore --hidden: 78 (identical)
+rg --files: 79; rg --files --no-ignore --hidden: 79 (identical)
 ```
 
 So in this specific tree there are no binary, hidden or ignored files
