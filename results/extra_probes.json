@@ -1,0 +1,102 @@
+{
+  "optimization_attempt": {
+    "outcome": "reverted",
+    "active_version": 0,
+    "config_in_memory": 5,
+    "current_config": {
+      "version": 0,
+      "config": {
+        "retrieval_fts_weight": 0.55,
+        "retrieval_limit": 5,
+        "default_strategy": "sequential"
+      },
+      "metrics": {}
+    }
+  },
+  "after_restart": {
+    "config_in_memory_retrieval_limit": 5,
+    "current_config_reported": {
+      "version": 0,
+      "config": {
+        "retrieval_fts_weight": 0.55,
+        "retrieval_limit": 5,
+        "default_strategy": "sequential"
+      },
+      "metrics": {}
+    },
+    "divergence": false
+  },
+  "search_scaling": {
+    "500": {
+      "search_ms": [
+        33.0,
+        3.9,
+        3.8
+      ],
+      "mean_ms": 13.6
+    },
+    "2000": {
+      "search_ms": [
+        123.5,
+        26.8,
+        13.9
+      ],
+      "mean_ms": 54.7
+    },
+    "5000": {
+      "search_ms": [
+        329.7,
+        35.4,
+        37.5
+      ],
+      "mean_ms": 134.2
+    },
+    "10000": {
+      "search_ms": [
+        635.7,
+        84.5,
+        73.5
+      ],
+      "mean_ms": 264.6
+    }
+  },
+  "contradictions_400_same_subject": {
+    "seconds": 0.12,
+    "candidates": 0
+  },
+  "research_urls_as_string": [
+    400,
+    "{\"error\": \"urls must be a list of strings\"}"
+  ],
+  "confidence_string": [
+    400,
+    "{\"error\": \"confidence must be a number\"}"
+  ],
+  "limit_negative": 200,
+  "limit_garbage": [
+    400,
+    "{\"error\": \"limit must be an integer\"}"
+  ],
+  "task_id_garbage": [
+    400,
+    "{\"error\": \"task id must be an integer\"}"
+  ],
+  "put_method": 501,
+  "security_headers_present": {
+    "X-Content-Type-Options": true,
+    "X-Frame-Options": true,
+    "Content-Security-Policy": true,
+    "Strict-Transport-Security": false
+  },
+  "server_header": "ATLAS ",
+  "rate_limit_50_wrong_keys": {
+    "codes": {
+      "401": 10,
+      "429": 40
+    }
+  },
+  "experiment_as_operator": {
+    "status": 429,
+    "seconds": 0.0
+  }
+}

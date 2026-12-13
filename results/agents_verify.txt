@@ -1,0 +1,59 @@
+{
+  "testing_matches_direct_returncode": true,
+  "reviewer_found_eval": true,
+  "reviewer_found_bare_except": true,
+  "security_found_secret_and_eval": true,
+  "architect_python_files": 2,
+  "programmer_proposals_list_has_no_embedded_diff": true,
+  "programmer_modified_nothing": true,
+  "pm_plan_goal_independent": false,
+  "research_ok_even_if_insufficient": null,
+  "research_insufficient": {
+    "sufficient": false,
+    "ok": false,
+    "summary": "Research INSUFFICIENT evidence: 0 usable source(s), report id 2"
+  },
+  "testing_no_tests": {
+    "ok": false,
+    "passed": null,
+    "summary": "No tests/ directory in target; nothing executed"
+  },
+  "qa_with_failed_prior": {
+    "ok": false,
+    "summary": "QA: 2/4 acceptance checks pass",
+    "checks": [
+      {
+        "name": "prior agents produced results",
+        "ok": true,
+        "evidence": "1 prior result(s)"
+      },
+      {
+        "name": "no prior step silently failed",
+        "ok": false,
+        "evidence": "failing: ['x']"
+      },
+      {
+        "name": "prior results cite concrete evidence",
+        "ok": false,
+        "evidence": "0 reference(s) found"
+      },
+      {
+        "name": "target has a README or documented entry point",
+        "ok": true,
+        "evidence": "target=<tmp>/proj"
+      }
+    ]
+  },
+  "documentation_includes_prior_evidence": true,
+  "data_analyst_counts_match_db": "counts snapshot taken before later writes"
+}
+research True Research sufficient: 2 usable source(s), report id 1
+software_architect True Architecture mapped: 2 Python modules, 15 lines
+programmer True 1 verified diff(s) generated, 5 finding(s) assessed, none auto-applied
+code_reviewer True Code review: 5 finding(s) across 2 files
+testing False Tests FAILED (return code 1)
+data_analyst True State quantified: 4 memories, 0 tasks, 1 contradiction candidate(s)
+security_auditor True Security audit: 3 pattern finding(s)
+documentation True Structured report assembled from verified state and prior results
+project_manager True Goal decomposed into 7 dependent steps (focus: risky, code, zebra, protocol)
+quality_assurance False QA: 4/6 acceptance checks pass

@@ -1,0 +1,74 @@
+{
+  "tasks_1": {
+    "wall_s": 0.207,
+    "throughput_tasks_s": 4.84,
+    "statuses": {
+      "done": 1
+    },
+    "errors": [],
+    "memories": 4,
+    "steps": 5,
+    "expected_memories_min": 4
+  },
+  "tasks_4": {
+    "wall_s": 0.167,
+    "throughput_tasks_s": 23.95,
+    "statuses": {
+      "done": 4
+    },
+    "errors": [],
+    "memories": 7,
+    "steps": 20,
+    "expected_memories_min": 7
+  },
+  "tasks_16": {
+    "wall_s": 0.844,
+    "throughput_tasks_s": 18.96,
+    "statuses": {
+      "done": 16
+    },
+    "errors": [],
+    "memories": 19,
+    "steps": 80,
+    "expected_memories_min": 19
+  },
+  "tasks_64": {
+    "wall_s": 4.272,
+    "throughput_tasks_s": 14.98,
+    "statuses": {
+      "done": 64
+    },
+    "errors": [],
+    "memories": 67,
+    "steps": 320,
+    "expected_memories_min": 67
+  },
+  "writes_shared_320": {
+    "wall_s": 0.08,
+    "errors": [],
+    "error_count": 0,
+    "memories": 323
+  },
+  "writes_separate_connections_160": {
+    "wall_s": 0.951,
+    "errors": [],
+    "error_count": 0,
+    "memories": 160,
+    "integrity": {
+      "integrity_check": "ok"
+    }
+  },
+  "same_task_4_concurrent_runs": {
+    "results": [
+      "RuntimeError: task 1 is already running",
+      "RuntimeError: task 1 is already running",
+      "RuntimeError: task 1 is already running",
+      "failed"
+    ],
+    "task_memories": 1
+  },
+  "rerun_finished_task": {
+    "memories_before": 1,
+    "memories_after": 1
+  }
+}

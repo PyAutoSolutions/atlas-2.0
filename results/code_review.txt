@@ -1,0 +1,1328 @@
+{
+  "files": 27,
+  "total_lines": 5075,
+  "functions_total": 249,
+  "functions_over_50_lines": [
+    {
+      "file": "atlas/cli.py",
+      "name": "main",
+      "line": 29,
+      "length": 98,
+      "complexity": 20,
+      "nesting": 4,
+      "docstring": false,
+      "annotated": 2,
+      "annotation_slots": 2
+    },
+    {
+      "file": "atlas/evaluation/engine.py",
+      "name": "_run_once",
+      "line": 159,
+      "length": 73,
+      "complexity": 13,
+      "nesting": 4,
+      "docstring": true,
+      "annotated": 4,
+      "annotation_slots": 5
+    },
+    {
+      "file": "atlas/evaluation/engine.py",
+      "name": "propose_optimization",
+      "line": 376,
+      "length": 70,
+      "complexity": 7,
+      "nesting": 2,
+      "docstring": true,
+      "annotated": 5,
+      "annotation_slots": 6
+    },
+    {
+      "file": "atlas/memory.py",
+      "name": "search",
+      "line": 254,
+      "length": 64,
+      "complexity": 24,
+      "nesting": 4,
+      "docstring": true,
+      "annotated": 3,
+      "annotation_slots": 4
+    },
+    {
+      "file": "atlas/orchestrator.py",
+      "name": "_run",
+      "line": 209,
+      "length": 83,
+      "complexity": 27,
+      "nesting": 4,
+      "docstring": false,
+      "annotated": 1,
+      "annotation_slots": 6
+    },
+    {
+      "file": "atlas/research.py",
+      "name": "investigate",
+      "line": 107,
+      "length": 55,
+      "complexity": 16,
+      "nesting": 2,
+      "docstring": false,
+      "annotated": 4,
+      "annotation_slots": 5
+    },
+    {
+      "file": "atlas/server.py",
+      "name": "make_handler",
+      "line": 34,
+      "length": 474,
+      "complexity": 133,
+      "nesting": 3,
+      "docstring": false,
+      "annotated": 1,
+      "annotation_slots": 2
+    },
+    {
+      "file": "atlas/server.py",
+      "name": "_get",
+      "line": 189,
+      "length": 62,
+      "complexity": 22,
+      "nesting": 2,
+      "docstring": false,
+      "annotated": 3,
+      "annotation_slots": 4
+    },
+    {
+      "file": "atlas/server.py",
+      "name": "_post",
+      "line": 252,
+      "length": 136,
+      "complexity": 38,
+      "nesting": 3,
+      "docstring": false,
+      "annotated": 4,
+      "annotation_slots": 5
+    },
+    {
+      "file": "scripts/benchmark.py",
+      "name": "main",
+      "line": 55,
+      "length": 96,
+      "complexity": 12,
+      "nesting": 2,
+      "docstring": false,
+      "annotated": 1,
+      "annotation_slots": 1
+    },
+    {
+      "file": "scripts/e2e_demo.py",
+      "name": "main",
+      "line": 69,
+      "length": 119,
+      "complexity": 9,
+      "nesting": 1,
+      "docstring": false,
+      "annotated": 1,
+      "annotation_slots": 1
+    },
+    {
+      "file": "scripts/evaluation_demo.py",
+      "name": "main",
+      "line": 34,
+      "length": 64,
+      "complexity": 6,
+      "nesting": 1,
+      "docstring": false,
+      "annotated": 1,
+      "annotation_slots": 1
+    }
+  ],
+  "functions_over_80_lines": [
+    {
+      "file": "atlas/cli.py",
+      "name": "main",
+      "line": 29,
+      "length": 98,
+      "complexity": 20,
+      "nesting": 4,
+      "docstring": false,
+      "annotated": 2,
+      "annotation_slots": 2
+    },
+    {
+      "file": "atlas/orchestrator.py",
+      "name": "_run",
+      "line": 209,
+      "length": 83,
+      "complexity": 27,
+      "nesting": 4,
+      "docstring": false,
+      "annotated": 1,
+      "annotation_slots": 6
+    },
+    {
+      "file": "atlas/server.py",
+      "name": "make_handler",
+      "line": 34,
+      "length": 474,
+      "complexity": 133,
+      "nesting": 3,
+      "docstring": false,
+      "annotated": 1,
+      "annotation_slots": 2
+    },
+    {
+      "file": "atlas/server.py",
+      "name": "_post",
+      "line": 252,
+      "length": 136,
+      "complexity": 38,
+      "nesting": 3,
+      "docstring": false,
+      "annotated": 4,
+      "annotation_slots": 5
+    },
+    {
+      "file": "scripts/benchmark.py",
+      "name": "main",
+      "line": 55,
+      "length": 96,
+      "complexity": 12,
+      "nesting": 2,
+      "docstring": false,
+      "annotated": 1,
+      "annotation_slots": 1
+    },
+    {
+      "file": "scripts/e2e_demo.py",
+      "name": "main",
+      "line": 69,
+      "length": 119,
+      "complexity": 9,
+      "nesting": 1,
+      "docstring": false,
+      "annotated": 1,
+      "annotation_slots": 1
+    }
+  ],
+  "complexity_over_10": [
+    {
+      "file": "atlas/agents.py",
+      "name": "run",
+      "line": 81,
+      "length": 42,
+      "complexity": 11,
+      "nesting": 2,
+      "docstring": false,
+      "annotated": 0,
+      "annotation_slots": 3
+    },
+    {
+      "file": "atlas/agents.py",
+      "name": "run",
+      "line": 417,
+      "length": 47,
+      "complexity": 15,
+      "nesting": 1,
+      "docstring": false,
+      "annotated": 0,
+      "annotation_slots": 3
+    },
+    {
+      "file": "atlas/cli.py",
+      "name": "main",
+      "line": 29,
+      "length": 98,
+      "complexity": 20,
+      "nesting": 4,
+      "docstring": false,
+      "annotated": 2,
+      "annotation_slots": 2
+    },
+    {
+      "file": "atlas/codeintel.py",
+      "name": "analyze_file",
+      "line": 59,
+      "length": 34,
+      "complexity": 16,
+      "nesting": 4,
+      "docstring": false,
+      "annotated": 3,
+      "annotation_slots": 3
+    },
+    {
+      "file": "atlas/codeintel.py",
+      "name": "analyze_repo",
+      "line": 99,
+      "length": 34,
+      "complexity": 17,
+      "nesting": 2,
+      "docstring": true,
+      "annotated": 2,
+      "annotation_slots": 2
+    },
+    {
+      "file": "atlas/db.py",
+      "name": "__init__",
+      "line": 129,
+      "length": 44,
+      "complexity": 14,
+      "nesting": 5,
+      "docstring": false,
+      "annotated": 1,
+      "annotation_slots": 3
+    },
+    {
+      "file": "atlas/evaluation/engine.py",
+      "name": "_run_once",
+      "line": 159,
+      "length": 73,
+      "complexity": 13,
+      "nesting": 4,
+      "docstring": true,
+      "annotated": 4,
+      "annotation_slots": 5
+    },
+    {
+      "file": "atlas/memory.py",
+      "name": "_build_index",
+      "line": 220,
+      "length": 33,
+      "complexity": 14,
+      "nesting": 2,
+      "docstring": true,
+      "annotated": 1,
+      "annotation_slots": 2
+    },
+    {
+      "file": "atlas/memory.py",
+      "name": "search",
+      "line": 254,
+      "length": 64,
+      "complexity": 24,
+      "nesting": 4,
+      "docstring": true,
+      "annotated": 3,
+      "annotation_slots": 4
+    },
+    {
+      "file": "atlas/memory.py",
+      "name": "contradictions",
+      "line": 320,
+      "length": 43,
+      "complexity": 13,
+      "nesting": 5,
+      "docstring": true,
+      "annotated": 1,
+      "annotation_slots": 2
+    },
+    {
+      "file": "atlas/orchestrator.py",
+      "name": "classify_root_cause",
+      "line": 28,
+      "length": 22,
+      "complexity": 12,
+      "nesting": 1,
+      "docstring": true,
+      "annotated": 3,
+      "annotation_slots": 3
+    },
+    {
+      "file": "atlas/orchestrator.py",
+      "name": "_kill_orphan_children",
+      "line": 121,
+      "length": 47,
+      "complexity": 11,
+      "nesting": 4,
+      "docstring": true,
+      "annotated": 1,
+      "annotation_slots": 2
+    },
+    {
+      "file": "atlas/orchestrator.py",
+      "name": "_run",
+      "line": 209,
+      "length": 83,
+      "complexity": 27,
+      "nesting": 4,
+      "docstring": false,
+      "annotated": 1,
+      "annotation_slots": 6
+    },
+    {
+      "file": "atlas/research.py",
+      "name": "investigate",
+      "line": 107,
+      "length": 55,
+      "complexity": 16,
+      "nesting": 2,
+      "docstring": false,
+      "annotated": 4,
+      "annotation_slots": 5
+    },
+    {
+      "file": "atlas/server.py",
+      "name": "make_handler",
+      "line": 34,
+      "length": 474,
+      "complexity": 133,
+      "nesting": 3,
+      "docstring": false,
+      "annotated": 1,
+      "annotation_slots": 2
+    },
+    {
+      "file": "atlas/server.py",
+      "name": "_get",
+      "line": 189,
+      "length": 62,
+      "complexity": 22,
+      "nesting": 2,
+      "docstring": false,
+      "annotated": 3,
+      "annotation_slots": 4
+    },
+    {
+      "file": "atlas/server.py",
+      "name": "_post",
+      "line": 252,
+      "length": 136,
+      "complexity": 38,
+      "nesting": 3,
+      "docstring": false,
+      "annotated": 4,
+      "annotation_slots": 5
+    },
+    {
+      "file": "atlas/server.py",
+      "name": "_terminal",
+      "line": 424,
+      "length": 39,
+      "complexity": 22,
+      "nesting": 1,
+      "docstring": true,
+      "annotated": 3,
+      "annotation_slots": 4
+    },
+    {
+      "file": "scripts/benchmark.py",
+      "name": "main",
+      "line": 55,
+      "length": 96,
+      "complexity": 12,
+      "nesting": 2,
+      "docstring": false,
+      "annotated": 1,
+      "annotation_slots": 1
+    }
+  ],
+  "nesting_over_4": [
+    {
+      "file": "atlas/db.py",
+      "name": "__init__",
+      "line": 129,
+      "length": 44,
+      "complexity": 14,
+      "nesting": 5,
+      "docstring": false,
+      "annotated": 1,
+      "annotation_slots": 3
+    },
+    {
+      "file": "atlas/memory.py",
+      "name": "contradictions",
+      "line": 320,
+      "length": 43,
+      "complexity": 13,
+      "nesting": 5,
+      "docstring": true,
+      "annotated": 1,
+      "annotation_slots": 2
+    }
+  ],
+  "docstring_coverage": 0.189,
+  "annotation_coverage": 0.493,
+  "duplicate_lines_over_25chars": [
+    [
+      "id INTEGER PRIMARY KEY AUTOINCREMENT,",
+      11
+    ],
+    [
+      "if __name__ == \"__main__\":",
+      9
+    ],
+    [
+      "with self.db.transaction():",
+      9
+    ],
+    [
+      "require_role(role, \"admin\")",
+      7
+    ],
+    [
+      "analysis = codeintel.analyze_repo(target)",
+      6
+    ],
+    [
+      "task = self.atlas.orchestrator.create_task(",
+      6
+    ],
+    [
+      "ROOT = Path(__file__).resolve().parent.parent",
+      5
+    ],
+    [
+      "sys.path.insert(0, str(ROOT))",
+      5
+    ],
+    [
+      "with self.assertRaises(AuthError):",
+      5
+    ],
+    [
+      "return {\"output\": \"\\n\".join(",
+      4
+    ],
+    [
+      "start = time.perf_counter()",
+      4
+    ],
+    [
+      "self.assertEqual(result[\"status\"], \"done\")",
+      4
+    ],
+    [
+      "self.assertEqual(status, 200)",
+      4
+    ],
+    [
+      "for f in analysis[\"files\"]:",
+      3
+    ],
+    [
+      "except (ProcessLookupError, PermissionError, OSError):",
+      3
+    ],
+    [
+      "task = atlas.orchestrator.create_task(",
+      3
+    ],
+    [
+      "return self._send_json(200, result)",
+      3
+    ],
+    [
+      "path = self._resolve(args.get(\"path\", \"\"))",
+      3
+    ],
+    [
+      "self.atlas = make_atlas(self.tmp)",
+      3
+    ],
+    [
+      "with self.assertRaises(ToolError):",
+      3
+    ]
+  ],
+  "possibly_unused_functions": [
+    {
+      "file": "atlas/db.py",
+      "name": "in_transaction",
+      "line": 220,
+      "length": 2,
+      "complexity": 1,
+      "nesting": 0,
+      "docstring": false,
+      "annotated": 1,
+      "annotation_slots": 2
+    },
+    {
+      "file": "atlas/orchestrator.py",
+      "name": "_set_task_status",
+      "line": 373,
+      "length": 3,
+      "complexity": 1,
+      "nesting": 0,
+      "docstring": false,
+      "annotated": 3,
+      "annotation_slots": 4
+    },
+    {
+      "file": "atlas/server.py",
+      "name": "log_message",
+      "line": 51,
+      "length": 2,
+      "complexity": 1,
+      "nesting": 0,
+      "docstring": false,
+      "annotated": 0,
+      "annotation_slots": 3
+    },
+    {
+      "file": "atlas/server.py",
+      "name": "do_GET",
+      "line": 138,
+      "length": 12,
+      "complexity": 2,
+      "nesting": 1,
+      "docstring": false,
+      "annotated": 0,
+      "annotation_slots": 2
+    },
+    {
+      "file": "atlas/server.py",
+      "name": "do_POST",
+      "line": 151,
+      "length": 13,
+      "complexity": 3,
+      "nesting": 1,
+      "docstring": false,
+      "annotated": 0,
+      "annotation_slots": 2
+    },
+    {
+      "file": "examples/buggy_project/tests/test_stats.py",
+      "name": "test_total",
+      "line": 8,
+      "length": 2,
+      "complexity": 1,
+      "nesting": 0,
+      "docstring": false,
+      "annotated": 0,
+      "annotation_slots": 2
+    },
+    {
+      "file": "examples/buggy_project/tests/test_stats.py",
+      "name": "test_mean_single",
+      "line": 14,
+      "length": 2,
+      "complexity": 1,
+      "nesting": 0,
+      "docstring": false,
+      "annotated": 0,
+      "annotation_slots": 2
+    },
+    {
+      "file": "examples/buggy_project/tests/test_stats.py",
+      "name": "test_mean_empty_raises",
+      "line": 17,
+      "length": 3,
+      "complexity": 2,
+      "nesting": 1,
+      "docstring": false,
+      "annotated": 0,
+      "annotation_slots": 2
+    },
+    {
+      "file": "tests/test_atlas.py",
+      "name": "test_add_search_hybrid",
+      "line": 43,
+      "length": 11,
+      "complexity": 1,
+      "nesting": 0,
+      "docstring": false,
+      "annotated": 0,
+      "annotation_slots": 2
+    },
+    {
+      "file": "tests/test_atlas.py",
+      "name": "test_kinds_and_validation",
+      "line": 55,
+      "length": 6,
+      "complexity": 2,
+      "nesting": 1,
+      "docstring": false,
+      "annotated": 0,
+      "annotation_slots": 2
+    },
+    {
+      "file": "tests/test_atlas.py",
+      "name": "test_supersede_keeps_history",
+      "line": 62,
+      "length": 7,
+      "complexity": 1,
+      "nesting": 0,
+      "docstring": false,
+      "annotated": 0,
+      "annotation_slots": 2
+    },
+    {
+      "file": "tests/test_atlas.py",
+      "name": "test_contradiction_detection",
+      "line": 70,
+      "length": 8,
+      "complexity": 1,
+      "nesting": 0,
+      "docstring": false,
+      "annotated": 0,
+      "annotation_slots": 2
+    },
+    {
+      "file": "tests/test_atlas.py",
+      "name": "test_sql_injection_is_inert",
+      "line": 79,
+      "length": 3,
+      "complexity": 1,
+      "nesting": 0,
+      "docstring": false,
+      "annotated": 0,
+      "annotation_slots": 2
+    },
+    {
+      "file": "tests/test_atlas.py",
+      "name": "test_neighbors_and_path",
+      "line": 85,
+      "length": 8,
+      "complexity": 1,
+      "nesting": 0,
+      "docstring": false,
+      "annotated": 0,
+      "annotation_slots": 2
+    },
+    {
+      "file": "tests/test_atlas.py",
+      "name": "test_topological_order",
+      "line": 96,
+      "length": 6,
+      "complexity": 1,
+      "nesting": 0,
+      "docstring": false,
+      "annotated": 0,
+      "annotation_slots": 2
+    },
+    {
+      "file": "tests/test_atlas.py",
+      "name": "test_cycle_rejected",
+      "line": 103,
+      "length": 4,
+      "complexity": 2,
+      "nesting": 1,
+      "docstring": false,
+      "annotated": 0,
+      "annotation_slots": 2
+    },
+    {
+      "file": "tests/test_atlas.py",
+      "name": "test_self_dependency_rejected",
+      "line": 108,
+      "length": 3,
+      "complexity": 2,
+      "nesting": 1,
+      "docstring": false,
+      "annotated": 0,
+      "annotation_slots": 2
+    },
+    {
+      "file": "tests/test_atlas.py",
+      "name": "test_jail_blocks_traversal",
+      "line": 114,
+      "length": 5,
+      "complexity": 3,
+      "nesting": 1,
+      "docstring": false,
+      "annotated": 0,
+      "annotation_slots": 2
+    },
+    {
+      "file": "tests/test_atlas.py",
+      "name": "test_destructive_requires_approval",
+      "line": 120,
+      "length": 8,
+      "complexity": 2,
+      "nesting": 1,
+      "docstring": false,
+      "annotated": 0,
+      "annotation_slots": 2
+    },
+    {
+      "file": "tests/test_atlas.py",
+      "name": "test_unknown_tool_rejected",
+      "line": 129,
+      "length": 3,
+      "complexity": 2,
+      "nesting": 1,
+      "docstring": false,
+      "annotated": 0,
+      "annotation_slots": 2
+    },
+    {
+      "file": "tests/test_atlas.py",
+      "name": "test_auth_and_roles",
+      "line": 133,
+      "length": 10,
+      "complexity": 4,
+      "nesting": 1,
+      "docstring": false,
+      "annotated": 0,
+      "annotation_slots": 2
+    },
+    {
+      "file": "tests/test_atlas.py",
+      "name": "test_injection_scan",
+      "line": 144,
+      "length": 3,
+      "complexity": 1,
+      "nesting": 0,
+      "docstring": false,
+      "annotated": 0,
+      "annotation_slots": 2
+    },
+    {
+      "file": "tests/test_atlas.py",
+      "name": "test_insufficient_evidence_is_declared",
+      "line": 150,
+      "length": 4,
+      "complexity": 1,
+      "nesting": 0,
+      "docstring": false,
+      "annotated": 0,
+      "annotation_slots": 2
+    },
+    {
+      "file": "tests/test_atlas.py",
+      "name": "test_sufficient_with_memory",
+      "line": 155,
+      "length": 5,
+      "complexity": 1,
+      "nesting": 0,
+      "docstring": false,
+      "annotated": 0,
+      "annotation_slots": 2
+    },
+    {
+      "file": "tests/test_atlas.py",
+      "name": "test_analyze_buggy_example",
+      "line": 163,
+      "length": 4,
+      "complexity": 1,
+      "nesting": 0,
+      "docstring": false,
+      "annotated": 0,
+      "annotation_slots": 2
+    },
+    {
+      "file": "tests/test_atlas.py",
+      "name": "test_buggy_example_tests_fail_before_fix",
+      "line": 168,
+      "length": 3,
+      "complexity": 1,
+      "nesting": 0,
+      "docstring": false,
+      "annotated": 0,
+      "annotation_slots": 2
+    },
+    {
+      "file": "tests/test_atlas.py",
+      "name": "test_general_task_completes_and_persists",
+      "line": 174,
+      "length": 10,
+      "complexity": 2,
+      "nesting": 0,
+      "docstring": false,
+      "annotated": 0,
+      "annotation_slots": 2
+    },
+    {
+      "file": "tests/test_atlas.py",
+      "name": "test_code_task_on_buggy_project_detects_failure",
+      "line": 185,
+      "length": 8,
+      "complexity": 2,
+      "nesting": 0,
+      "docstring": false,
+      "annotated": 0,
+      "annotation_slots": 2
+    },
+    {
+      "file": "tests/test_atlas.py",
+      "name": "test_parallel_memory_writes_and_searches",
+      "line": 196,
+      "length": 9,
+      "complexity": 3,
+      "nesting": 1,
+      "docstring": false,
+      "annotated": 0,
+      "annotation_slots": 2
+    },
+    {
+      "file": "tests/test_atlas.py",
+      "name": "test_recovery_reopen_database",
+      "line": 206,
+      "length": 12,
+      "complexity": 2,
+      "nesting": 1,
+      "docstring": false,
+      "annotated": 0,
+      "annotation_slots": 2
+    },
+    {
+      "file": "tests/test_atlas.py",
+      "name": "setUpClass",
+      "line": 222,
+      "length": 8,
+      "complexity": 1,
+      "nesting": 0,
+      "docstring": false,
+      "annotated": 0,
+      "annotation_slots": 2
+    },
+    {
+      "file": "tests/test_atlas.py",
+      "name": "tearDownClass",
+      "line": 232,
+      "length": 3,
+      "complexity": 1,
+      "nesting": 0,
+      "docstring": false,
+      "annotated": 0,
+      "annotation_slots": 2
+    },
+    {
+      "file": "tests/test_atlas.py",
+      "name": "test_health_public",
+      "line": 247,
+      "length": 4,
+      "complexity": 1,
+      "nesting": 0,
+      "docstring": false,
+      "annotated": 0,
+      "annotation_slots": 2
+    },
+    {
+      "file": "tests/test_atlas.py",
+      "name": "test_auth_required_and_roles_enforced",
+      "line": 252,
+      "length": 6,
+      "complexity": 1,
+      "nesting": 0,
+      "docstring": false,
+      "annotated": 0,
+      "annotation_slots": 2
+    },
+    {
+      "file": "tests/test_atlas.py",
+      "name": "test_memory_task_flow",
+      "line": 259,
+      "length": 13,
+      "complexity": 1,
+      "nesting": 0,
+      "docstring": false,
+      "annotated": 0,
+      "annotation_slots": 2
+    },
+    {
+      "file": "tests/test_atlas.py",
+      "name": "test_destructive_tool_needs_admin_approval",
+      "line": 273,
+      "length": 22,
+      "complexity": 1,
+      "nesting": 0,
+      "docstring": false,
+      "annotated": 0,
+      "annotation_slots": 2
+    },
+    {
+      "file": "tests/test_atlas.py",
+      "name": "test_terminal_has_no_shell",
+      "line": 296,
+      "length": 5,
+      "complexity": 1,
+      "nesting": 0,
+      "docstring": false,
+      "annotated": 0,
+      "annotation_slots": 2
+    },
+    {
+      "file": "tests/test_atlas.py",
+      "name": "test_static_ui_served",
+      "line": 302,
+      "length": 5,
+      "complexity": 2,
+      "nesting": 1,
+      "docstring": false,
+      "annotated": 0,
+      "annotation_slots": 2
+    },
+    {
+      "file": "tests/test_atlas.py",
+      "name": "test_agent_metrics_and_failure_causes",
+      "line": 314,
+      "length": 13,
+      "complexity": 1,
+      "nesting": 0,
+      "docstring": false,
+      "annotated": 0,
+      "annotation_slots": 2
+    },
+    {
+      "file": "tests/test_atlas.py",
+      "name": "test_strategies_compared_on_same_suite",
+      "line": 328,
+      "length": 6,
+      "complexity": 1,
+      "nesting": 0,
+      "docstring": false,
+      "annotated": 0,
+      "annotation_slots": 2
+    },
+    {
+      "file": "tests/test_atlas.py",
+      "name": "test_worse_optimization_reverted",
+      "line": 335,
+      "length": 9,
+      "complexity": 1,
+      "nesting": 0,
+      "docstring": false,
+      "annotated": 0,
+      "annotation_slots": 2
+    },
+    {
+      "file": "tests/test_atlas.py",
+      "name": "test_protected_parameter_rejected_and_audited",
+      "line": 345,
+      "length": 7,
+      "complexity": 3,
+      "nesting": 1,
+      "docstring": false,
+      "annotated": 0,
+      "annotation_slots": 2
+    },
+    {
+      "file": "tests/test_atlas.py",
+      "name": "test_parallel_strategy_task_completes",
+      "line": 353,
+      "length": 7,
+      "complexity": 1,
+      "nesting": 0,
+      "docstring": false,
+      "annotated": 0,
+      "annotation_slots": 2
+    },
+    {
+      "file": "tests/test_atlas2_regressions.py",
+      "name": "test_active_config_reapplied_after_restart",
+      "line": 55,
+      "length": 17,
+      "complexity": 1,
+      "nesting": 0,
+      "docstring": false,
+      "annotated": 0,
+      "annotation_slots": 2
+    },
+    {
+      "file": "tests/test_atlas2_regressions.py",
+      "name": "test_rolled_back_transaction_leaves_no_memory_or_fts",
+      "line": 75,
+      "length": 9,
+      "complexity": 3,
+      "nesting": 2,
+      "docstring": false,
+      "annotated": 0,
+      "annotation_slots": 2
+    },
+    {
+      "file": "tests/test_atlas2_regressions.py",
+      "name": "test_fts_divergence_repaired_at_startup",
+      "line": 85,
+      "length": 10,
+      "complexity": 2,
+      "nesting": 0,
+      "docstring": false,
+      "annotated": 0,
+      "annotation_slots": 2
+    },
+    {
+      "file": "tests/test_atlas2_regressions.py",
+      "name": "test_corrupt_database_fails_loudly_with_recovery_guidance",
+      "line": 96,
+      "length": 6,
+      "complexity": 2,
+      "nesting": 1,
+      "docstring": false,
+      "annotated": 0,
+      "annotation_slots": 2
+    },
+    {
+      "file": "tests/test_atlas2_regressions.py",
+      "name": "test_empty_database_file_is_flagged",
+      "line": 103,
+      "length": 8,
+      "complexity": 2,
+      "nesting": 1,
+      "docstring": false,
+      "annotated": 0,
+      "annotation_slots": 2
+    },
+    {
+      "file": "tests/test_atlas2_regressions.py",
+      "name": "test_running_task_marked_interrupted_and_resumable",
+      "line": 114,
+      "length": 19,
+      "complexity": 1,
+      "nesting": 0,
+      "docstring": false,
+      "annotated": 0,
+      "annotation_slots": 2
+    },
+    {
+      "file": "tests/test_atlas2_regressions.py",
+      "name": "test_test_timeout_kills_whole_process_group",
+      "line": 134,
+      "length": 22,
+      "complexity": 3,
+      "nesting": 2,
+      "docstring": false,
+      "annotated": 0,
+      "annotation_slots": 2
+    },
+    {
+      "file": "tests/test_atlas2_regressions.py",
+      "name": "test_orphan_child_killed_at_startup",
+      "line": 158,
+      "length": 16,
+      "complexity": 3,
+      "nesting": 2,
+      "docstring": false,
+      "annotated": 0,
+      "annotation_slots": 2
+    },
+    {
+      "file": "tests/test_atlas2_regressions.py",
+      "name": "test_identical_configuration_never_accepted",
+      "line": 201,
+      "length": 4,
+      "complexity": 1,
+      "nesting": 0,
+      "docstring": false,
+      "annotated": 0,
+      "annotation_slots": 2
+    },
+    {
+      "file": "tests/test_atlas2_regressions.py",
+      "name": "test_single_run_cannot_prove_improvement",
+      "line": 206,
+      "length": 5,
+      "complexity": 1,
+      "nesting": 0,
+      "docstring": false,
+      "annotated": 0,
+      "annotation_slots": 2
+    },
+    {
+      "file": "tests/test_atlas2_regressions.py",
+      "name": "test_noisy_latency_gain_not_accepted",
+      "line": 212,
+      "length": 5,
+      "complexity": 1,
+      "nesting": 0,
+      "docstring": false,
+      "annotated": 0,
+      "annotation_slots": 2
+    },
+    {
+      "file": "tests/test_atlas2_regressions.py",
+      "name": "test_real_quality_improvement_accepted",
+      "line": 218,
+      "length": 5,
+      "complexity": 1,
+      "nesting": 0,
+      "docstring": false,
+      "annotated": 0,
+      "annotation_slots": 2
+    },
+    {
+      "file": "tests/test_atlas2_regressions.py",
+      "name": "test_evaluation_corpus_at_least_100_queries",
+      "line": 224,
+      "length": 3,
+      "complexity": 1,
+      "nesting": 0,
+      "docstring": false,
+      "annotated": 0,
+      "annotation_slots": 2
+    },
+    {
+      "file": "tests/test_atlas2_regressions.py",
+      "name": "test_no_default_key_exists",
+      "line": 230,
+      "length": 4,
+      "complexity": 2,
+      "nesting": 1,
+      "docstring": false,
+      "annotated": 0,
+      "annotation_slots": 2
+    },
+    {
+      "file": "tests/test_atlas2_regressions.py",
+      "name": "test_generated_key_authenticates_dev_key_does_not",
+      "line": 235,
+      "length": 15,
+      "complexity": 3,
+      "nesting": 2,
+      "docstring": false,
+      "annotated": 0,
+      "annotation_slots": 2
+    },
+    {
+      "file": "tests/test_atlas2_regressions.py",
+      "name": "test_rate_limiting_and_security_headers",
+      "line": 251,
+      "length": 27,
+      "complexity": 5,
+      "nesting": 4,
+      "docstring": false,
+      "annotated": 0,
+      "annotation_slots": 2
+    },
+    {
+      "file": "tests/test_atlas2_regressions.py",
+      "name": "test_create_task_idempotency_key",
+      "line": 281,
+      "length": 9,
+      "complexity": 1,
+      "nesting": 0,
+      "docstring": false,
+      "annotated": 0,
+      "annotation_slots": 2
+    },
+    {
+      "file": "tests/test_atlas2_regressions.py",
+      "name": "test_rerunning_terminal_task_does_not_duplicate_memory",
+      "line": 291,
+      "length": 10,
+      "complexity": 1,
+      "nesting": 0,
+      "docstring": false,
+      "annotated": 0,
+      "annotation_slots": 2
+    },
+    {
+      "file": "tests/test_atlas2_regressions.py",
+      "name": "test_synonym_query_finds_document",
+      "line": 304,
+      "length": 12,
+      "complexity": 1,
+      "nesting": 0,
+      "docstring": false,
+      "annotated": 0,
+      "annotation_slots": 2
+    },
+    {
+      "file": "tests/test_atlas2_regressions.py",
+      "name": "test_spanish_synonym_query",
+      "line": 317,
+      "length": 9,
+      "complexity": 1,
+      "nesting": 0,
+      "docstring": false,
+      "annotated": 0,
+      "annotation_slots": 2
+    },
+    {
+      "file": "tests/test_atlas2_regressions.py",
+      "name": "test_project_manager_plan_depends_on_goal",
+      "line": 329,
+      "length": 12,
+      "complexity": 3,
+      "nesting": 0,
+      "docstring": false,
+      "annotated": 0,
+      "annotation_slots": 2
+    },
+    {
+      "file": "tests/test_atlas2_regressions.py",
+      "name": "test_programmer_generates_verified_diff",
+      "line": 342,
+      "length": 16,
+      "complexity": 1,
+      "nesting": 0,
+      "docstring": false,
+      "annotated": 0,
+      "annotation_slots": 2
+    },
+    {
+      "file": "tests/test_atlas2_regressions.py",
+      "name": "test_research_insufficient_is_not_success",
+      "line": 359,
+      "length": 7,
+      "complexity": 1,
+      "nesting": 0,
+      "docstring": false,
+      "annotated": 0,
+      "annotation_slots": 2
+    },
+    {
+      "file": "tests/test_atlas2_regressions.py",
+      "name": "test_testing_without_tests_is_not_success",
+      "line": 367,
+      "length": 9,
+      "complexity": 1,
+      "nesting": 0,
+      "docstring": false,
+      "annotated": 0,
+      "annotation_slots": 2
+    },
+    {
+      "file": "tests/test_atlas2_regressions.py",
+      "name": "test_qa_checks_evidence_and_reanalysis",
+      "line": 377,
+      "length": 14,
+      "complexity": 1,
+      "nesting": 0,
+      "docstring": false,
+      "annotated": 0,
+      "annotation_slots": 2
+    },
+    {
+      "file": "tests/test_atlas2_regressions.py",
+      "name": "test_documentation_references_and_honest_llm_label",
+      "line": 392,
+      "length": 14,
+      "complexity": 5,
+      "nesting": 2,
+      "docstring": false,
+      "annotated": 0,
+      "annotation_slots": 2
+    },
+    {
+      "file": "tests/test_atlas2_regressions.py",
+      "name": "test_recent_events_after_id_returns_next_in_order",
+      "line": 409,
+      "length": 6,
+      "complexity": 3,
+      "nesting": 1,
+      "docstring": false,
+      "annotated": 0,
+      "annotation_slots": 2
+    }
+  ],
+  "except_exception_total": 12,
+  "bare_except_total": 1
+}
+MODULES
+atlas/__init__.py 10 funcs 0 imports []
+atlas/__main__.py 7 funcs 0 imports ['sys', 'cli']
+atlas/agents.py 483 funcs 19 imports ['__future__', 'ast', 'difflib', 'json', 're', 'dataclasses', 'pathlib', 'llm', 'security']
+atlas/cli.py 130 funcs 2 imports ['__future__', 'argparse', 'json', 'sys', 'pathlib', 'config', 'core', 'server']
+atlas/codeintel.py 191 funcs 6 imports ['__future__', 'ast', 'copy', 'threading', 'os', 'signal', 'subprocess', 'sys', 'pathlib', 'security']
+atlas/config.py 97 funcs 5 imports ['__future__', 'os', 'dataclasses', 'pathlib']
+atlas/core.py 116 funcs 6 imports ['__future__', 'time', 'pathlib', 'config', 'db', 'evaluation', 'knowledge', 'llm', 'memory', 'observability', 'orchestrator', 'research', 'tools']
+atlas/db.py 264 funcs 12 imports ['__future__', 'json', 'sqlite3', 'threading', 'time', 'contextlib', 'pathlib', 'typing']
+atlas/evaluation/__init__.py 13 funcs 0 imports ['engine']
+atlas/evaluation/engine.py 495 funcs 18 imports ['__future__', 'json', 'random', 'statistics', 'shutil', 'tempfile', 'time', 'pathlib', 'config', 'db']
+atlas/knowledge.py 106 funcs 9 imports ['__future__', 'json', 'collections', 'db']
+atlas/llm.py 71 funcs 4 imports ['__future__', 'json', 'urllib.error', 'urllib.request', 'config']
+atlas/memory.py 362 funcs 14 imports ['__future__', 'math', 're', 'unicodedata', 'collections', 'db']
+atlas/observability.py 55 funcs 4 imports ['__future__', 'json', 'time', 'db']
+atlas/orchestrator.py 375 funcs 14 imports ['__future__', 'json', 'threading', 'time', 'concurrent.futures', 'pathlib', 'agents', 'db', 'planning']
+atlas/planning.py 113 funcs 4 imports ['__future__', 'dataclasses']
+atlas/research.py 161 funcs 6 imports ['__future__', 're', 'pathlib', 'urllib.parse', 'db', 'memory', 'security', 'tools']
+atlas/security.py 88 funcs 6 imports ['__future__', 'hmac', 're']
+atlas/server.py 525 funcs 24 imports ['__future__', 'hashlib', 'json', 'mimetypes', 'secrets', 'sys', 'threading', 'time', 'http.server', 'pathlib', 'urllib.parse', 'agents', 'core', 'planning', 'security', 'tools']
+atlas/tools.py 148 funcs 11 imports ['__future__', 'ipaddress', 'os', 'socket', 'urllib.error', 'urllib.request', 'urllib.parse', 'pathlib', 'config', 'security']
+examples/buggy_project/stats.py 19 funcs 2 imports []
+examples/buggy_project/tests/test_stats.py 23 funcs 4 imports ['unittest', 'stats']
+scripts/benchmark.py 154 funcs 2 imports ['__future__', 'datetime', 'platform', 'resource', 'statistics', 'sys', 'tempfile', 'time', 'tracemalloc', 'concurrent.futures', 'pathlib', 'atlas.config', 'atlas.core']
+scripts/e2e_demo.py 191 funcs 2 imports ['__future__', 'json', 'shutil', 'subprocess', 'sys', 'pathlib', 'atlas', 'atlas.config', 'atlas.core']
+scripts/evaluation_demo.py 101 funcs 2 imports ['__future__', 'json', 'sys', 'pathlib', 'atlas.config', 'atlas.core', 'atlas.evaluation']
+tests/test_atlas.py 359 funcs 40 imports ['json', 'sys', 'tempfile', 'threading', 'unittest', 'urllib.error', 'urllib.request', 'concurrent.futures', 'pathlib', 'atlas', 'atlas.config', 'atlas.core', 'atlas.planning', 'atlas.security', 'atlas.server', 'atlas.tools']
+tests/test_atlas2_regressions.py 418 funcs 33 imports ['json', 'os', 'sys', 'tempfile', 'threading', 'time', 'unittest', 'urllib.error', 'urllib.request', 'pathlib', 'atlas', 'atlas.agents', 'atlas.config', 'atlas.core', 'atlas.db', 'atlas.evaluation.engine', 'atlas.planning', 'atlas.security', 'atlas.server']

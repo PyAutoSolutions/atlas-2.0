@@ -1,0 +1,6 @@
+..............................................[redacted: ephemeral test-server admin key generated in-memory, not stored]
+.....................
+----------------------------------------------------------------------
+Ran 67 tests in 23.496s
+
+OK

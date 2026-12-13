@@ -1,0 +1,387 @@
+{
+  "tmp": "<tmp>",
+  "agents": {
+    "research": {
+      "ok": true,
+      "summary": "Research sufficient: 2 usable source(s), report id 1",
+      "data_keys": [
+        "report_id",
+        "sources",
+        "sufficient"
+      ],
+      "detail_excerpt": "# Research report\n\n**Question:** Audit risky code and zebra protocol\n\n## Sub-questions\n- What is established about: Audit risky code and zebra protocol?\n- What evidence exists regarding: Audit risky code?\n- What evidence exists regarding: zebra protocol?\n- What contradicts or limits the findings above?\n\n## Evidence\n\n### [1] Zebra protocol (memory, reliability 0.85)\nReference: `memory:4` · Provenance: challenge\n> The zebra protocol uses striped tokens for routing.\n\n### [2] ATLAS architecture subs",
+      "data": {
+        "report_id": 1,
+        "sufficient": true,
+        "sources": 2
+      }
+    },
+    "software_architect": {
+      "ok": true,
+      "summary": "Architecture mapped: 2 Python modules, 15 lines",
+      "data_keys": [
+        "classes",
+        "functions",
+        "issues",
+        "python_files",
+        "total_files",
+        "total_lines"
+      ],
+      "detail_excerpt": "Target: <tmp>/proj\nFiles: 2 (2 Python, 15 lines, 4 functions, 1 classes)\nPython modules:\n- mod.py\n- tests/test_mod.py\n(Method: filesystem inventory + AST module/function/class counts; mode: deterministic.)",
+      "data": {
+        "total_files": 2,
+        "python_files": 2,
+        "total_lines": 15,
+        "functions": 4,
+        "classes": 1,
+        "issues": 5
+      }
+    },
+    "programmer": {
+      "ok": true,
+      "summary": "1 verified diff(s) generated, 5 finding(s) assessed, none auto-applied",
+      "data_keys": [
+        "patches",
+        "proposals"
+      ],
+      "detail_excerpt": "### Patch for mod.py (bare except -> except Exception x1, eval -> ast.literal_eval x1, added import ast; AST-verified: True)\n```diff\n--- a/mod.py\n+++ b/mod.py\n@@ -1,9 +1,10 @@\n+import ast\n import os\n API_KEY = 'sk-1234567890abcdefghij1234'\n def risky(x):\n     try:\n-        return eval(x)\n-    except:\n+        return ast.literal_eval(x)\n+    except Exception:\n         return None\n def ok(a,b):\n     return a+b\n```\n- mod.py:6 bare except clause → catch the specific exception type and log it\n- mod.p",
+      "data": {
+        "proposals": [
+          {
+            "file": "mod.py",
+            "line": 6,
+            "issue": "bare except clause",
+            "proposal": "catch the specific exception type and log it",
+            "patch_generated": true
+          },
+          {
+            "file": "mod.py",
+            "line": 10,
+            "issue": "TODO/FIXME marker",
+            "proposal": "implement or file a tracked task; remove stale markers",
+            "patch_generated": true
+          },
+          {
+            "file": "mod.py",
+            "line": 2,
+            "issue": "hardcoded secret assignment",
+            "proposal": "move the secret to an environment variable and rotate it",
+            "patch_generated": true
+          },
+          {
+            "file": "mod.py",
+            "line": 2,
+            "issue": "possible OpenAI-style API key",
+            "proposal": "review manually and add a regression test before changing",
+            "patch_generated": true
+          },
+          {
+            "file": "mod.py",
+            "line": 5,
+            "issue": "eval() call",
+            "proposal": "replace eval with ast.literal_eval or a parser",
+            "patch_generated": true
+          }
+        ],
+        "patches": [
+          {
+            "file": "mod.py",
+            "transforms": [
+              "bare except -> except Exception x1",
+              "eval -> ast.literal_eval x1",
+              "added import ast"
+            ],
+            "diff": "--- a/mod.py\n+++ b/mod.py\n@@ -1,9 +1,10 @@\n+import ast\n import os\n API_KEY = 'sk-1234567890abcdefghij1234'\n def risky(x):\n     try:\n-        return eval(x)\n-    except:\n+        return ast.literal_eval(x)\n+    except Exception:\n         return None\n def ok(a,b):\n     return a+b\n",
+            "verified": true
+          }
+        ]
+      }
+    },
+    "code_reviewer": {
+      "ok": true,
+      "summary": "Code review: 5 finding(s) across 2 files",
+      "data_keys": [
+        "count",
+        "findings"
+      ],
+      "detail_excerpt": "mod.py:6 — bare except clause\nmod.py:10 — TODO/FIXME marker\nmod.py:2 — hardcoded secret assignment\nmod.py:2 — possible OpenAI-style API key\nmod.py:5 — eval() call\n(Method: ast parsing: complexity, length, bare excepts, TODOs, syntax errors; mode: deterministic.)",
+      "data": {
+        "findings": [
+          "mod.py:6 — bare except clause",
+          "mod.py:10 — TODO/FIXME marker",
+          "mod.py:2 — hardcoded secret assignment",
+          "mod.py:2 — possible OpenAI-style API key",
+          "mod.py:5 — eval() call"
+        ],
+        "count": 5
+      }
+    },
+    "testing": {
+      "ok": false,
+      "summary": "Tests FAILED (return code 1)",
+      "data_keys": [
+        "passed",
+        "returncode",
+        "stderr_tail",
+        "stdout_tail"
+      ],
+      "detail_excerpt": "Return code: 1\n--- stderr (tail) ---\ntest_bad (test_mod.T.test_bad) ... FAIL\ntest_ok (test_mod.T.test_ok) ... ok\n\n======================================================================\nFAIL: test_bad (test_mod.T.test_bad)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<tmp>/proj/tests/test_mod.py\", line 5, in test_bad\n    def test_bad(self): self.assertEqual(ok(1,2),99)\n                        ^^^^^",
+      "data": {
+        "returncode": 1,
+        "passed": false,
+        "stdout_tail": "",
+        "stderr_tail": "test_bad (test_mod.T.test_bad) ... FAIL\ntest_ok (test_mod.T.test_ok) ... ok\n\n======================================================================\nFAIL: test_bad (test_mod.T.test_bad)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<tmp>/proj/tests/test_mod.py\", line 5, in test_bad\n    def test_bad(self): self.assertEqual(ok(1,2),99)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 3 != 99\n\n----------------------------------------------------------------------\nRan 2 tests in 0.001s\n\nFAILED (failures=1)\n"
+      }
+    },
+    "data_analyst": {
+      "ok": true,
+      "summary": "State quantified: 4 memories, 0 tasks, 1 contradiction candidate(s)",
+      "data_keys": [
+        "contradictions",
+        "metrics"
+      ],
+      "detail_excerpt": "{\n  \"uptime_seconds\": 0.1,\n  \"counts\": {\n    \"memories\": 4,\n    \"nodes\": 10,\n    \"edges\": 7,\n    \"tasks\": 0,\n    \"steps\": 0,\n    \"events\": 23,\n    \"audit\": 0,\n    \"research_reports\": 1\n  },\n  \"tasks_by_status\": {},\n  \"steps_by_status\": {},\n  \"total_step_attempts\": 0,\n  \"memories_by_kind\": {\n    \"fact\": 4\n  }\n}\nContradiction candidates: 1\n(Method: SQL aggregates over memories, tasks, steps, events, graph; mode: deterministic.)",
+      "data": {
+        "metrics": {
+          "uptime_seconds": 0.1,
+          "counts": {
+            "memories": 4,
+            "nodes": 10,
+            "edges": 7,
+            "tasks": 0,
+            "steps": 0,
+            "events": 23,
+            "audit": 0,
+            "research_reports": 1
+          },
+          "tasks_by_status": {},
+          "steps_by_status": {},
+          "total_step_attempts": 0,
+          "memories_by_kind": {
+            "fact": 4
+          }
+        },
+        "contradictions": 1
+      }
+    },
+    "security_auditor": {
+      "ok": true,
+      "summary": "Security audit: 3 pattern finding(s)",
+      "data_keys": [
+        "config_notes",
+        "count",
+        "findings"
+      ],
+      "detail_excerpt": "mod.py:2 — hardcoded secret assignment\nmod.py:2 — possible OpenAI-style API key\nmod.py:5 — eval() call\nConfiguration:\n- ATLAS_API_KEYS not set: server will generate a random admin key shown once at startup\n- No LLM credentials configured; no secret material in config\n(Method: regex pattern scan for secrets, eval/exec, shell=True, unsafe deserialisation; mode: deterministic.)",
+      "data": {
+        "findings": [
+          "mod.py:2 — hardcoded secret assignment",
+          "mod.py:2 — possible OpenAI-style API key",
+          "mod.py:5 — eval() call"
+        ],
+        "count": 3,
+        "config_notes": [
+          "ATLAS_API_KEYS not set: server will generate a random admin key shown once at startup",
+          "No LLM credentials configured; no secret material in config"
+        ]
+      }
+    },
+    "documentation": {
+      "ok": true,
+      "summary": "Structured report assembled from verified state and prior results",
+      "data_keys": [
+        "llm_used",
+        "references",
+        "sections",
+        "target_python_files"
+      ],
+      "detail_excerpt": "# Task report\n\n**Goal:** Audit risky code and zebra protocol\n\n## Verified target state\n- Target: `<tmp>/proj`\n- Python files: 2 (15 lines, 4 functions, 1 classes)\n- Open findings from AST/security checks: 5\n- Modules: `mod.py`, `tests/test_mod.py`\n\n## code_reviewer\n\n[code_reviewer] 3 findings mod.py:5 eval\n\n## testing\n\n[testing] Tests FAILED return code 1\n\n## Evidence references\n- code_reviewer: mod.py:5\n(Method: evidence-referenced synthesis of prior results + opt",
+      "data": {
+        "sections": [
+          "code_reviewer",
+          "testing"
+        ],
+        "references": [
+          "code_reviewer: mod.py:5"
+        ],
+        "llm_used": false,
+        "target_python_files": 2
+      }
+    },
+    "project_manager": {
+      "ok": true,
+      "summary": "Goal decomposed into 7 dependent steps (focus: risky, code, zebra, protocol)",
+      "data_keys": [
+        "constraints",
+        "criteria",
+        "focus_terms",
+        "plan",
+        "steps"
+      ],
+      "detail_excerpt": "Goal: Audit risky code and zebra protocol\nFocus terms: risky, code, zebra, protocol\nConstraints detected: none explicit\nPlan:\n0. software_architect: Analyse repository structure for [Audit risky code and zebra protocol] focus: risky, code, zebra, protocol (depends on —; max_attempts=2)\n1. code_reviewer: Review code quality with AST analysis (depends on [0]; max_attempts=2)\n2. security_auditor: Audit code for security patterns (depends on [0]; max_attempts=2)\n3. programmer: Generate verified diff",
+      "data": {
+        "steps": 7,
+        "criteria": [
+          "Every step addresses the goal focus: risky, code, zebra, protocol",
+          "Every planned step reaches a terminal state with a recorded result",
+          "Findings cite concrete evidence (file:line, memory id, source or test output)",
+          "No destructive operation executes without recorded human approval",
+          "Results are persisted to memory with provenance"
+        ],
+        "focus_terms": [
+          "risky",
+          "code",
+          "zebra",
+          "protocol"
+        ],
+        "constraints": [],
+        "plan": [
+          {
+            "agent": "software_architect",
+            "action": "Analyse repository structure for [Audit risky code and zebra protocol] focus: risky, code, zebra, protocol",
+            "depends_on": []
+          },
+          {
+            "agent": "code_reviewer",
+            "action": "Review code quality with AST analysis",
+            "depends_on": [
+              0
+            ]
+          },
+          {
+            "agent": "security_auditor",
+            "action": "Audit code for security patterns",
+            "depends_on": [
+              0
+            ]
+          },
+          {
+            "agent": "programmer",
+            "action": "Generate verified diffs for findings about risky, code, zebra, protocol",
+            "depends_on": [
+              1,
+              2
+            ]
+          },
+          {
+            "agent": "testing",
+            "action": "Execute the test suite in isolation",
+            "depends_on": [
+              3
+            ]
+          },
+          {
+            "agent": "documentation",
+            "action": "Document findings and proposed changes",
+            "depends_on": [
+              4
+            ]
+          },
+          {
+            "agent": "quality_assurance",
+            "action": "Verify acceptance criteria",
+            "depends_on": [
+              5
+            ]
+          }
+        ]
+      }
+    },
+    "quality_assurance": {
+      "ok": false,
+      "summary": "QA: 4/6 acceptance checks pass",
+      "data_keys": [
+        "checks",
+        "evidence_refs"
+      ],
+      "detail_excerpt": "- [x] prior agents produced results — 2 prior result(s)\n- [ ] no prior step silently failed — failing: ['testing']\n- [x] prior results cite concrete evidence — 1 reference(s) found\n- [ ] reviewer finding count matches re-analysis — claimed 3, re-analysis 5\n- [x] testing outcome is explicit — explicit pass/fail present\n- [x] target has a README or documented entry point — target=<tmp>/proj\n(Method: executed checks: evidence refs, failure surfacing, target re-analysi",
+      "data": {
+        "checks": [
+          {
+            "name": "prior agents produced results",
+            "ok": true,
+            "evidence": "2 prior result(s)"
+          },
+          {
+            "name": "no prior step silently failed",
+            "ok": false,
+            "evidence": "failing: ['testing']"
+          },
+          {
+            "name": "prior results cite concrete evidence",
+            "ok": true,
+            "evidence": "1 reference(s) found"
+          },
+          {
+            "name": "reviewer finding count matches re-analysis",
+            "ok": false,
+            "evidence": "claimed 3, re-analysis 5"
+          },
+          {
+            "name": "testing outcome is explicit",
+            "ok": true,
+            "evidence": "explicit pass/fail present"
+          },
+          {
+            "name": "target has a README or documented entry point",
+            "ok": true,
+            "evidence": "target=<tmp>/proj"
+          }
+        ],
+        "evidence_refs": [
+          "mod.py:5"
+        ]
+      }
+    }
+  },
+  "checks": {
+    "testing_matches_direct_returncode": true,
+    "reviewer_found_eval": true,
+    "reviewer_found_bare_except": true,
+    "security_found_secret_and_eval": true,
+    "architect_python_files": 2,
+    "programmer_proposals_list_has_no_embedded_diff": true,
+    "programmer_modified_nothing": true,
+    "pm_plan_goal_independent": false,
+    "research_ok_even_if_insufficient": null,
+    "research_insufficient": {
+      "sufficient": false,
+      "ok": false,
+      "summary": "Research INSUFFICIENT evidence: 0 usable source(s), report id 2"
+    },
+    "testing_no_tests": {
+      "ok": false,
+      "passed": null,
+      "summary": "No tests/ directory in target; nothing executed"
+    },
+    "qa_with_failed_prior": {
+      "ok": false,
+      "summary": "QA: 2/4 acceptance checks pass",
+      "checks": [
+        {
+          "name": "prior agents produced results",
+          "ok": true,
+          "evidence": "1 prior result(s)"
+        },
+        {
+          "name": "no prior step silently failed",
+          "ok": false,
+          "evidence": "failing: ['x']"
+        },
+        {
+          "name": "prior results cite concrete evidence",
+          "ok": false,
+          "evidence": "0 reference(s) found"
+        },
+        {
+          "name": "target has a README or documented entry point",
+          "ok": true,
+          "evidence": "target=<tmp>/proj"
+        }
+      ]
+    },
+    "documentation_includes_prior_evidence": true,
+    "data_analyst_counts_match_db": "counts snapshot taken before later writes"
+  },
+  "direct_test_returncode": 1
+}

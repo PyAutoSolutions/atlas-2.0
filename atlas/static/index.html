@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATLAS — Autonomous Thinking, Learning and Agent System</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<aside id="sidebar">
+  <div class="brand"><span class="logo">◉</span><div><strong>ATLAS</strong><small>Autonomous Thinking, Learning<br>and Agent System</small></div></div>
+  <nav id="nav">
+    <button data-view="dashboard" class="active">Dashboard</button>
+    <button data-view="agents">Centro de agentes</button>
+    <button data-view="memory">Memoria</button>
+    <button data-view="graph">Grafo de conocimiento</button>
+    <button data-view="research">Investigación</button>
+    <button data-view="tasks">Proyectos y tareas</button>
+    <button data-view="terminal">Terminal controlada</button>
+    <button data-view="files">Archivos</button>
+    <button data-view="metrics">Métricas</button>
+    <button data-view="history">Historial</button>
+    <button data-view="evaluation">Evaluación y optimización</button>
+    <button data-view="config">Configuración</button>
+  </nav>
+  <div class="keybox">
+    <label for="apikey">API key</label>
+    <input id="apikey" type="password" placeholder="API key" autocomplete="off">
+    <small id="mode-note">Modo determinista salvo credenciales LLM del operador.</small>
+  </div>
+</aside>
+<main>
+  <header><h1 id="view-title">Dashboard</h1><span id="health" class="pill">…</span></header>
+  <section id="view-dashboard" class="view"></section>
+  <section id="view-agents" class="view hidden"></section>
+  <section id="view-memory" class="view hidden"></section>
+  <section id="view-graph" class="view hidden"></section>
+  <section id="view-research" class="view hidden"></section>
+  <section id="view-tasks" class="view hidden"></section>
+  <section id="view-terminal" class="view hidden"></section>
+  <section id="view-files" class="view hidden"></section>
+  <section id="view-metrics" class="view hidden"></section>
+  <section id="view-history" class="view hidden"></section>
+  <section id="view-evaluation" class="view hidden"></section>
+  <section id="view-config" class="view hidden"></section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

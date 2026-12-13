@@ -1,0 +1,83 @@
+{
+  "sigkill_mid_write": {
+    "memories": 8923,
+    "integrity": {
+      "integrity_check": "ok"
+    },
+    "memories_without_fts": 0,
+    "fts_without_memory": 0,
+    "sequence_gaps": 0,
+    "max_seq": 8922,
+    "search_works": true
+  },
+  "sigkill_mid_task": {
+    "task_status_after_restart": "interrupted",
+    "steps": [
+      [
+        "software_architect",
+        "done",
+        1
+      ],
+      [
+        "code_reviewer",
+        "done",
+        1
+      ],
+      [
+        "security_auditor",
+        "done",
+        1
+      ],
+      [
+        "programmer",
+        "done",
+        1
+      ],
+      [
+        "testing",
+        "interrupted",
+        1
+      ],
+      [
+        "documentation",
+        "pending",
+        0
+      ],
+      [
+        "quality_assurance",
+        "pending",
+        0
+      ]
+    ],
+    "integrity": {
+      "integrity_check": "ok"
+    },
+    "orphan_test_processes_note": "check ps after run",
+    "rerun_status": "failed",
+    "rerun_seconds": 4.0
+  },
+  "truncated_half": {
+    "opened": false,
+    "error": "DatabaseError: ATLAS database at /tmp/atlas-challenge-recovery-szl0r471/truncated_half.db is corrupt or unreadable (database disk image is malformed). Refusing to start and refusing to overwrite it. Recovery: restore a backup copy over this file, or move the file aside and start again to create a fresh database (the moved file remains available for forensic recovery with sqlite3 .recover)."
+  },
+  "garbage_header": {
+    "opened": false,
+    "error": "DatabaseError: ATLAS database at /tmp/atlas-challenge-recovery-szl0r471/garbage_header.db is corrupt or unreadable (file is not a database). Refusing to start and refusing to overwrite it. Recovery: restore a backup copy over this file, or move the file aside and start again to create a fresh database (the moved file remains available for forensic recovery with sqlite3 .recover)."
+  },
+  "empty": {
+    "opened": true,
+    "counts": {
+      "memories": 0,
+      "nodes": 0,
+      "edges": 0,
+      "tasks": 0,
+      "steps": 0,
+      "events": 1,
+      "audit": 1,
+      "research_reports": 0
+    },
+    "integrity": {
+      "integrity_check": "ok"
+    }
+  }
+}

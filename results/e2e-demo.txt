@@ -1,0 +1,13 @@
+[OK ] ATLAS initialised and seeded with real facts
+[OK ] task 1 decomposed into 7 dependent steps
+[OK ] architect/reviewer/security steps executed
+[OK ] ERROR DETECTED: testing agent reported the failing suite
+[OK ] task honestly marked failed (not hidden)
+[OK ] revision request persisted as memory 5
+[OK ] reproduction test FAILS before correction (bug reproduced)
+[OK ] ALL tests PASS after correction
+[OK ] verification task 2 completed
+[OK ] second process retrieved persisted E2E outcome from memory
+
+E2E PASSED. Evidence report: /home/hatch/workspace/atlas/workspace/e2e_report.md
+{"task": 1, "verify_task": 2, "outcome_memory": 7}
