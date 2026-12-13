@@ -1,14 +1,110 @@
 # Independent verification from a clean clone — ATLAS 2.0
 
-This is a **post-publication verification run**, performed after the
-stored records of 12 Dec 2026 (`results/tests-67.txt`,
-`results/benchmark.txt`). It is not the original recorded execution:
-it was run from a fresh clone of the public repository, checked out at
-the exact published commit, using the commands documented in
-`results/REPRODUCE.md`. Its purpose is to show that the published
-commit itself passes, independently of the stored records.
+This document records **post-publication verification runs**: fresh
+clones of the public repository, checked out at an exact published
+commit, running the commands documented in `results/REPRODUCE.md`.
+They are distinct from, and later than, the stored records of
+12 Dec 2026 (`results/tests-67.txt`, `results/benchmark.txt`).
 
-## Run identification
+The **current** verification is the first one below, on commit
+`c4205ec6acd79acf0947245bd22b890ce0f5e766` (the final code commit,
+including the 2.0.2 fix so tests never print a generated key). The
+earlier verification on `b5edda98…` is preserved after it, clearly
+marked historical. The commit that publishes this document only adds
+this evidence file; it changes no code relative to the verified SHA
+`c4205ec6…`, so the verification applies to the code as published.
+
+## Current verification — commit c4205ec6…
+
+### Run identification
+
+- Date/time (UTC): 2026-12-13T04:49Z
+- Repository: https://github.com/PyAutoSolutions/atlas-2.0
+- Commit tested: `git rev-parse HEAD` after checkout returned exactly
+  `c4205ec6acd79acf0947245bd22b890ce0f5e766`
+- Environment: Linux 7.0.0-56-generic x86_64, Python 3.12.3,
+  4 CPUs, ~7.8 GB RAM. Standard library only; no packages installed.
+
+### Commands executed
+
+```bash
+git clone https://github.com/PyAutoSolutions/atlas-2.0
+cd atlas-2.0
+git checkout c4205ec6acd79acf0947245bd22b890ce0f5e766
+git rev-parse HEAD
+# c4205ec6acd79acf0947245bd22b890ce0f5e766
+ATLAS_API_KEYS='test-admin:test,operator:test2' \
+  python3 -m unittest discover -s tests
+python3 scripts/benchmark.py
+```
+
+### Test output (complete)
+
+No credential was printed: `grep -c "Generated one-time"` over the
+captured test and benchmark output returned **0** for both. This is
+the 2.0.2 fix working as intended (`serve()` prints a generated key
+only when `announce_generated_key=True`; the suite passes `False`).
+
+```
+...................................................................
+----------------------------------------------------------------------
+Ran 67 tests in 25.116s
+
+OK
+```
+
+Result: **67 tests, OK** (exit code 0).
+
+### Benchmark output (complete, this run)
+
+Figures from this run only; they differ from the stored 12 Dec 2026
+record (`results/benchmark.txt`: insert 4,474.1 ops/s, search
+541.5 ops/s) by normal run-to-run variability, and did not overwrite
+it. Deterministic quality figures match (top-1 10/10,
+precision@5 0.2).
+
+```
+# ATLAS benchmark results
+
+- Date: 2026-12-13T04:49:36+00:00
+- Machine: Linux-7.0.0-56-generic-x86_64-with-glibc2.39 · x86_64 · Python 3.12.3
+- Command: `python3 scripts/benchmark.py`
+- Corpus: 500 filler memories + 10 known-topic facts; 10 queries with known expected answers.
+
+| Metric | Measured value |
+|---|---|
+| insert_ops_per_sec | 4532.6 |
+| search_ops_per_sec | 553.3 |
+| search_latency_ms_mean | 1.8 |
+| search_latency_ms_p95 | 0.66 |
+| retrieval_top1 | 10/10 |
+| retrieval_precision_at_5 | 0.2 |
+| tasks_sequential_2_seconds | 1.01 |
+| tasks_parallel_4_seconds | 0.74 |
+| task_statuses | {'sequential': ['done', 'done'], 'parallel': ['done', 'done', 'done', 'done']} |
+| tracemalloc_peak_mb | 4.74 |
+| process_max_rss_mb | 44.14 |
+
+Notes: figures are raw measurements from the run above on this machine, not targets or estimates. Precision@5 has exactly one relevant document per query, so its maximum possible value is 0.2; retrieval_top1 is the stricter headline figure. Search is hybrid FTS5 + synonym-expanded TF-IDF over indexed candidates (ATLAS 2.0). Parallel tasks share one SQLite database guarded by a lock (WAL mode).
+```
+
+### Conclusion (current)
+
+The final code commit `c4205ec6acd79acf0947245bd22b890ce0f5e766`,
+cloned clean, passes all 67 tests with no generated key printed, and
+reproduces the benchmark quality figures.
+
+---
+
+## Historical verification — commit b5edda98… (superseded)
+
+> **Historical, not current.** The run below was performed on the
+> earlier published commit
+> `b5edda98c3508b6a1f6bcc09370ae03451a0a0d2`, before the 2.0.2
+> key-printing fix. It is preserved as a record; cite the current
+> verification above for the final code.
+
+### Run identification
 
 - Date/time (UTC): 2026-12-13T04:41Z
 - Repository: https://github.com/PyAutoSolutions/atlas-2.0
@@ -17,7 +113,7 @@ commit itself passes, independently of the stored records.
 - Environment: Linux 7.0.0-56-generic x86_64, Python 3.12.3,
   4 CPUs, ~8 GB RAM. Standard library only; no packages installed.
 
-## Commands executed
+### Commands executed
 
 ```bash
 git clone https://github.com/PyAutoSolutions/atlas-2.0
@@ -29,7 +125,7 @@ ATLAS_API_KEYS='test-admin:test,operator:test2' \
 python3 scripts/benchmark.py
 ```
 
-## Test output (complete, sanitized)
+### Test output (complete, sanitized)
 
 One line is redacted: despite `ATLAS_API_KEYS` being set for the test
 process, one test spawns a subprocess server without that environment,
@@ -51,7 +147,7 @@ OK
 Result: **67 tests, OK** (exit code 0), matching the stored record's
 count and outcome.
 
-## Benchmark output (complete, this run)
+### Benchmark output (complete, this run)
 
 These figures are from this verification run only. They differ from
 the stored 12 Dec 2026 record (`results/benchmark.txt`: insert
@@ -85,7 +181,7 @@ precision@5 0.2).
 Notes: figures are raw measurements from the run above on this machine, not targets or estimates. Precision@5 has exactly one relevant document per query, so its maximum possible value is 0.2; retrieval_top1 is the stricter headline figure. Search is hybrid FTS5 + synonym-expanded TF-IDF over indexed candidates (ATLAS 2.0). Parallel tasks share one SQLite database guarded by a lock (WAL mode).
 ```
 
-## Conclusion
+### Conclusion
 
 The published commit `b5edda98c3508b6a1f6bcc09370ae03451a0a0d2`,
 cloned clean, passes all 67 tests and reproduces the benchmark
